@@ -89,7 +89,7 @@ pa.onload=function(){if(pa.naturalWidth){R=pa.naturalWidth/pa.naturalHeight;fit(
 function go(d){var g=grp(),n;if(d>0)n=g[g.length-1]+1;else n=two?(g[0]<=1?0:g[0]-2):g[0]-1;n=Math.max(0,Math.min(N-1,n));if(n!==pi&&!(d>0&&g[g.length-1]>=N-1)){pi=n;show(d>0?1:-1);}}
 function book(k){bk=k;U=B[k].u;N=U.length;pi=0;[].forEach.call(tabs.children,function(b,i){b.className=i===k?'on':'';});show(0);}
 B.forEach(function(b,i){var e=document.createElement('button');e.textContent=b.t;e.onclick=function(){book(i)};tabs.appendChild(e);});
-$('first').onclick=function(){pi=0;show(-1)};$('prev').onclick=$('sl').onclick=function(e){e.stopPropagation();go(-1)};$('next').onclick=$('sr').onclick=function(e){e.stopPropagation();go(1)};
+$('first').onclick=function(){pi=0;show(-1)};$('logo').style.cursor='pointer';$('logo').title='첫 페이지로';$('logo').onclick=function(){if(pi!==0){pi=0;show(-1);}};$('prev').onclick=$('sl').onclick=function(e){e.stopPropagation();go(-1)};$('next').onclick=$('sr').onclick=function(e){e.stopPropagation();go(1)};
 document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);});
 var P={},moved=false,d0=0,s0=1,m0=null,x0=0,y0=0,p0=null,sw=0,pt='mouse';
 function pos(e){var r=st.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
